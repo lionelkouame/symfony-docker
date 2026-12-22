@@ -44,7 +44,7 @@ jobs:
       - name: Check HTTP reachability
         run: curl -v --fail-with-body http://localhost
       # Clean Architecture template: the health check is the reference use case,
-      # it crosses every layer (Presentation → Application → Domain).
+      # it runs the whole request path (Provider → use case → read model → Output).
       - name: Check HTTPS reachability (health check)
         run: curl -v --insecure --fail-with-body https://localhost/api/v1/health
       - name: Check Mercure reachability

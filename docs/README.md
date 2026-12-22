@@ -10,7 +10,8 @@
 
 - [Guide d'architecture](architecture/overview.md) — couches, cycle d'une requête, conventions,
   gestion des erreurs, ajout d'une fonctionnalité pas à pas
-- [Architecture Decision Records](architecture/adr/README.md) — les 17 décisions et leur justification
+- [Architecture Decision Records](architecture/adr/README.md) — les 17 décisions d'origine, la série
+  `T` ajoutée depuis, et leur justification
 
 ## 🐳 Infrastructure Docker (documentation de dunglas/symfony-docker)
 

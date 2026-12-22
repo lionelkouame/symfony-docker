@@ -9,26 +9,38 @@ reasons.
 
 - **Layers** (`src/Domain`, `src/Application`, `src/Infrastructure`): dependencies point inwards only.
   `src/Domain` is pure PHP: no Symfony, Doctrine, API Platform or PSR class, no attribute from them.
-  `make deptrac` enforces it.
+  Each adapter (`src/Infrastructure/<Concern>/`) is a Deptrac layer of its own: it never depends on
+  another adapter and only uses the libraries `deptrac.yaml` grants it. Before adding an adapter
+  folder or a library, declare its layer in `deptrac.yaml`. `make deptrac` enforces all of it.
 - **No controllers, no `src/Entity`**: HTTP goes through API Platform resources in
   `src/Infrastructure/Presentation/ApiPlatform/V1/Resource/<Feature>/` with Input/Output DTOs, and
   thin providers/processors in `.../V1/State/{Provider,Processor}/<Feature>/` that call a use case.
-  No business decision and no `try/catch` in them.
-- **Use cases**: `src/Application/UseCase/<Feature>/<Action>/{<Action>Request,<Action>Response,<Action>UseCase}`,
-  implementing `UseCaseInterface<Request, Response>`. Requests carry primitives; responses wrap a read
-  model from `src/Domain/ReadModel/<Feature>/`, never an entity. Never return `null`: throw a
-  `NotFoundException` subclass. Declare business exceptions with `@throws`.
-- **Value Objects** for every business scalar (`final readonly`, validated in the constructor, throwing
-  `App\Domain\Exception\InvalidValueException`). Never throw `\InvalidArgumentException` in the Domain
-  or Application layers.
+  No business decision and no `try/catch` in them. The Presentation depends on the Application only
+  (use cases and read models): no `use App\Domain\...` in it.
+- **Use cases**: `src/Application/UseCase/<Feature>/<Action>/{<Action>Request,<Action>Response,<Action>UseCase}`.
+  A use case implements no interface: `execute()` is its only public method, natively typed with its
+  own Request and Response. Requests carry primitives; responses wrap a read model from
+  `src/Application/ReadModel/<Feature>/`, made of primitives only (no entity, no Value Object). Never
+  return `null`: throw a `NotFoundException` subclass. Declare business exceptions with `@throws`.
+- **Value Objects** for every business scalar: `final readonly`, private constructor holding the
+  invariant and throwing `App\Domain\Exception\InvalidValueException`, built through a public static
+  `make()` (plus named `from...()` factories when needed), state read through accessors such as
+  `value()`, no public property. Never throw `\InvalidArgumentException` in the Domain or Application
+  layers.
 - **Business exceptions** extend `NotFoundException` (404), `AlreadyExistException` (409) or
   `InvalidDataException` (422); the HTTP mapping lives only in `config/packages/api_platform.yaml`.
   Messages never contain personal data.
 - **Doctrine**: entities are mapped in XML in `src/Infrastructure/Persistence/Doctrine/Mapping/`, never
-  with attributes; one DBAL type per stored Value Object in `.../Doctrine/Type/`; repositories in
-  `.../Doctrine/Repository/` translate unique violations into `AlreadyExistException`. Schema changes go
-  through migrations (`make migration-diff`).
-- **Ports and adapters**: interfaces in `src/Domain/Port/<Concern>/*Interface.php`, implementations in
+  with attributes; one DBAL type per stored Value Object, in the same sub-folder as the Value Object
+  (`ValueObject/Order/OrderId` ↔ `.../Doctrine/Type/Order/OrderIdType`); repositories in
+  `.../Doctrine/Repository/` translate unique violations into `AlreadyExistException`.
+- **Migrations** live in `src/Infrastructure/Persistence/Doctrine/Migrations/` (namespace
+  `DoctrineMigrations`). Until v1 there is a single migration: fold every schema change into it, in
+  `up()` and in `down()`, instead of adding a file (`make migration-diff` gives the SQL), then run
+  `make db-reset`. Ask before adding a second migration file.
+- **Ports and adapters**: a port is declared in the layer that calls it:
+  `src/Application/Port/<Concern>/*Interface.php` when use cases or application services call it,
+  `src/Domain/Port/` for repositories and for ports the Domain itself calls. Implementations in
   `src/Infrastructure/<Concern>/<Technology>/`, bound in `config/services.yaml` (the composition root —
   the one place where YAML service definitions are expected). No `Service`, `Helper`, `Utils`, `Manager`
   folder or class name.

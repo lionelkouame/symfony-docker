@@ -3,7 +3,7 @@
 - **Status**: Accepted
 - **Date**: 2026-12-22
 - **Origin**: Compliance Store ("harden the Clean Architecture boundaries", 2026-12-04), issue #3
-- **Amends**: ADR 0002 §1 and §2, ADR 0003 §1 and §3
+- **Amends**: ADR 0001 §5, ADR 0002 §1 and §2, ADR 0003 §1 and §3
 
 ---
 

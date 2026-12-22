@@ -59,7 +59,7 @@ sh: ## Connect to the FrankenPHP container
 bash: ## Connect to the FrankenPHP container via bash so up and down arrows go to previous commands
 	@$(PHP_CONT) bash
 
-health: ## Call GET /api/v1/health: the reference use case crossing every layer
+health: ## Call GET /api/v1/health: the reference use case, end to end
 	@curl --silent --show-error --fail --insecure https://localhost:$${HTTPS_PORT:-443}/api/v1/health && echo
 
 ## —— Quality 🧪 ————————————————————————————————————————————————————————————————
