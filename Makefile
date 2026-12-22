@@ -29,7 +29,7 @@ TEMPLATE_URL ?= https://github.com/lionelkouame/symfony-docker
 
 # Misc
 .DEFAULT_GOAL = help
-.PHONY        : help build refresh up start down logs sh bash health test test-db phpunit deptrac phpstan quality composer vendor sf cc migration-diff migrate db db-query setup-hooks upstream-merge template-sync
+.PHONY        : help build refresh up start down logs sh bash health test test-db phpunit deptrac phpstan quality composer vendor sf cc migration-diff migrate db-reset db db-query setup-hooks upstream-merge template-sync
 
 ## —— 🎵 🐳 The Symfony Docker Makefile 🐳 🎵 ——————————————————————————————————
 help: ## Outputs this help screen
@@ -115,6 +115,15 @@ migration-diff: ## Generate a migration from the differences between the XML map
 
 migrate: ## Apply the pending migrations
 	@$(SYMFONY) doctrine:migrations:migrate --no-interaction
+
+# Until v1 the whole schema lives in one migration that is edited in place
+# (ADR T0024): the development database is rebuilt after each edit. Refuses to
+# run anywhere but in a development container, since it drops the database.
+db-reset: ## [dev only] Drop the development database and rebuild it from the migrations
+	@$(PHP_CONT) sh -c '[ "$$APP_ENV" = "dev" ] || { echo "✗ db-reset only runs with APP_ENV=dev (here: $$APP_ENV)."; exit 1; }'
+	@$(SYMFONY) doctrine:database:drop --force --if-exists
+	@$(SYMFONY) doctrine:database:create
+	@$(SYMFONY) doctrine:migrations:migrate --no-interaction --allow-no-migration
 
 db: ## Open an interactive psql shell
 	@$(PSQL_IT)

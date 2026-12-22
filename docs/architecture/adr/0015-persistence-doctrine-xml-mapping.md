@@ -1,6 +1,6 @@
 # ADR 0015: Persistence — Doctrine XML Mapping, Custom Types, Uniqueness Guaranteed by the Database
 
-- **Status**: Accepted, amended by ADR T0023
+- **Status**: Accepted, amended by ADR T0023 and ADR T0024
 - **Date**: 2026-11-27
 - **Origin**: Compliance Store ADR 0004 (custom types), ADR 0013 §4bis (unique constraints), issue on fixtures
 
@@ -8,6 +8,9 @@
 
 > **Amended by [ADR T0023](T0023-doctrine-migrations-live-in-the-persistence-adapter.md)**: the
 > migrations of §5 live in `Persistence/Doctrine/Migrations/`, next to the mapping and the types.
+>
+> **Amended by [ADR T0024](T0024-one-migration-until-v1.md)**: until v1, §5 produces a single
+> migration, edited in place. One migration per change starts with the first production release.
 
 ## Context
 
