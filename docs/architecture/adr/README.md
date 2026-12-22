@@ -47,6 +47,7 @@ identifiant `T…` désigne la même décision dans tous les dépôts.
 | [T0022](T0022-value-objects-are-built-through-make.md)                | Value Objects : constructeur privé, fabrique `make()`, aucune propriété publique        | 0005                               | Test d'architecture               |
 | [T0023](T0023-doctrine-migrations-live-in-the-persistence-adapter.md) | Migrations Doctrine dans `Infrastructure/Persistence/Doctrine/Migrations/`              | 0001, 0015                         | Test d'architecture               |
 | [T0024](T0024-one-migration-until-v1.md)                              | Une seule migration jusqu'à la v1, modifiée en place                                    | 0015                               | Revue, `doctrine:schema:validate` |
+| [T0025](T0025-doctrine-types-mirror-the-value-object-tree.md)         | Types Doctrine rangés comme les Value Objects qu'ils stockent                           | 0015                               | Test d'architecture               |
 
 ## Rédiger un nouvel ADR
 

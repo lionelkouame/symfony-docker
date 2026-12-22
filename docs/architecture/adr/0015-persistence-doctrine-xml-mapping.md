@@ -1,6 +1,6 @@
 # ADR 0015: Persistence — Doctrine XML Mapping, Custom Types, Uniqueness Guaranteed by the Database
 
-- **Status**: Accepted, amended by ADR T0023 and ADR T0024
+- **Status**: Accepted, amended by ADR T0023, ADR T0024 and ADR T0025
 - **Date**: 2026-11-27
 - **Origin**: Compliance Store ADR 0004 (custom types), ADR 0013 §4bis (unique constraints), issue on fixtures
 
@@ -11,6 +11,10 @@
 >
 > **Amended by [ADR T0024](T0024-one-migration-until-v1.md)**: until v1, §5 produces a single
 > migration, edited in place. One migration per change starts with the first production release.
+>
+> **Amended by [ADR T0025](T0025-doctrine-types-mirror-the-value-object-tree.md)**: the types of §2
+> are no longer flat. A type sits in the same sub-folder as its Value Object:
+> `Persistence/Doctrine/Type/<Feature>/<ValueObject>Type.php`.
 
 ## Context
 
