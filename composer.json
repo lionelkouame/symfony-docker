@@ -58,7 +58,10 @@
     "autoload": {
         "psr-4": {
             "App\\": "src/"
-        }
+        },
+        "exclude-from-classmap": [
+            "src/Infrastructure/Persistence/Doctrine/Migrations/"
+        ]
     },
     "autoload-dev": {
         "psr-4": {

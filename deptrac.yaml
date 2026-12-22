@@ -22,6 +22,8 @@ deptrac:
     - ./src
   exclude_files:
     - "#.*/vendor/.*#"
+    # Doctrine migrations are not application code (DoctrineMigrations namespace, ADR T0023).
+    - "#.*/Persistence/Doctrine/Migrations/.*#"
 
   layers:
     # —— Core ——————————————————————————————————————————————————————————————————

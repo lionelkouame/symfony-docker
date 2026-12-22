@@ -1,10 +1,14 @@
 # ADR 0001: The Template Is Built on dunglas/symfony-docker and Customised Additively
 
-- **Status**: Accepted
+- **Status**: Accepted, amended by ADR T0023
 - **Date**: 2026-11-27
 - **Origin**: Clean Architecture template, distilled from the Compliance Store project
 
 ---
+
+> **Amended by [ADR T0023](T0023-doctrine-migrations-live-in-the-persistence-adapter.md)**: one line
+> of `frankenphp/docker-entrypoint.sh` is edited outside the extension points of §2, the directory it
+> looks into before migrating. A test keeps it in step with Doctrine's configuration.
 
 ## Context
 
