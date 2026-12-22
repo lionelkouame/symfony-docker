@@ -1,10 +1,15 @@
 # ADR 0016: Quality Gate — PHPStan Max, Deptrac, PHPUnit and Architecture Tests
 
-- **Status**: Accepted
+- **Status**: Accepted, amended by ADR T0021
 - **Date**: 2026-11-27
 - **Origin**: Compliance Store (`phpstan.neon`, `deptrac.yaml`, `Makefile`, `.githooks/pre-commit`, CI)
 
 ---
+
+> **Amended by [ADR T0021](T0021-one-deptrac-layer-per-adapter.md)**: in §1, Deptrac checks the
+> dependency rule adapter by adapter and library by library, and the gate runs two commands,
+> `deptrac analyse --fail-on-uncovered` and `deptrac debug:unassigned`: a class or a library without
+> a layer fails the build.
 
 ## Context
 

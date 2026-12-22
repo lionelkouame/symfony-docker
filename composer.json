@@ -88,7 +88,10 @@
         "post-update-cmd": [
             "@auto-scripts"
         ],
-        "deptrac": "deptrac analyse --config-file=deptrac.yaml --no-interaction",
+        "deptrac": [
+            "deptrac analyse --config-file=deptrac.yaml --no-interaction --fail-on-uncovered",
+            "deptrac debug:unassigned --config-file=deptrac.yaml"
+        ],
         "phpstan": "phpstan analyse --memory-limit=512M"
     },
     "conflict": {

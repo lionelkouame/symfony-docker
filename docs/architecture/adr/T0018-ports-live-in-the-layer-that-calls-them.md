@@ -3,7 +3,7 @@
 - **Status**: Accepted
 - **Date**: 2026-12-22
 - **Origin**: Compliance Store ("Port and adapter" refactoring, 2026-12-04), issue #3
-- **Amends**: ADR 0002 §2, ADR 0010 §2, ADR 0011 §3, ADR 0013 §2, ADR 0014 §1
+- **Amends**: ADR 0002 §2, ADR 0010 §2, ADR 0011 §3, ADR 0012 §2, ADR 0013 §2, ADR 0014 §1
 
 ---
 

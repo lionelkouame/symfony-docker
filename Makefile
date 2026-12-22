@@ -80,8 +80,12 @@ test-db: ## Recreate the test database from the migrations and validate the mapp
 	@$(SYMFONY) -e test doctrine:schema:validate --quiet
 	@$(SYMFONY) -e test cache:clear --quiet
 
+# Two checks (ADR T0021): the rules between layers, then that no class of src/
+# escapes them — an adapter added without its layer would otherwise go unchecked.
 deptrac: ## Check the Clean Architecture dependency rule (deptrac.yaml)
-	@$(PHP_CONT) vendor/bin/deptrac analyse --config-file=deptrac.yaml --no-interaction
+	@$(PHP_CONT) vendor/bin/deptrac analyse --config-file=deptrac.yaml --no-interaction --fail-on-uncovered
+	@$(PHP_CONT) vendor/bin/deptrac debug:unassigned --config-file=deptrac.yaml \
+		|| { echo "✗ These classes belong to no layer: declare one for them in deptrac.yaml (ADR T0021)."; exit 1; }
 
 phpstan: ## Static analysis, level max, checked business exceptions (phpstan.neon)
 	@$(PHP_CONT) vendor/bin/phpstan analyse --memory-limit=512M

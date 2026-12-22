@@ -1,6 +1,6 @@
 # ADR 0002: Clean Architecture Layers and the Dependency Rule, Enforced by Deptrac
 
-- **Status**: Accepted, amended by ADR T0018 and ADR T0019
+- **Status**: Accepted, amended by ADR T0018, ADR T0019 and ADR T0021
 - **Date**: 2026-11-27
 - **Origin**: Compliance Store (architecture overview, `deptrac.yaml`)
 
@@ -13,6 +13,10 @@
 > **Amended by [ADR T0019](T0019-read-models-belong-to-the-application-layer.md)**: read models are
 > an Application concern (`Application/ReadModel/`), and the Presentation depends on the Application
 > only, never on the Domain.
+>
+> **Amended by [ADR T0021](T0021-one-deptrac-layer-per-adapter.md)**: §3 no longer describes
+> `deptrac.yaml`. Each adapter and each library is a layer of its own, an adapter never depends on
+> another one, and a class or a library without a layer fails the build.
 
 ## Context
 

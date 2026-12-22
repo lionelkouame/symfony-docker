@@ -1,8 +1,22 @@
-# Clean Architecture dependency rule (ADR 0002): dependencies only point inwards.
+# Clean Architecture dependency rule (ADR 0002, ADR T0021), checked by `make deptrac`
+# (also part of `make test` and of the CI).
 #
-#   Infrastructure ──► Application ──► Domain
+#   adapters ──► Application ──► Domain
 #
-# Run: make deptrac (also part of make test and of the CI).
+# - The Domain depends on nothing, not even a third-party library.
+# - The Application depends on the Domain only; inside it, only use cases call
+#   application services (ADR 0012).
+# - Each adapter of the Infrastructure is a layer of its own: it cannot depend on
+#   another adapter, and only reaches the libraries it really needs.
+# - The Presentation sees the Application only, never the Domain (ADR T0019).
+#
+# Nothing escapes the analysis:
+# - every class outside App\ falls into a vendor layer, and `analyse` runs with
+#   --fail-on-uncovered;
+# - `debug:unassigned` fails when a class of src/ belongs to no layer.
+#
+# Adding an adapter (Infrastructure/<Concern>/) or a library = adding its layer
+# below, then listing in the ruleset who may depend on it.
 deptrac:
   paths:
     - ./src
@@ -10,6 +24,7 @@ deptrac:
     - "#.*/vendor/.*#"
 
   layers:
+    # —— Core ——————————————————————————————————————————————————————————————————
     - name: Domain
       collectors:
         - type: classLike
@@ -39,23 +54,79 @@ deptrac:
         - type: classLike
           value: ^App\\Application\\Service\\.*
 
-    # Entry points (HTTP...): they see the Application only, never the Domain (ADR T0019).
+    # —— Adapters: Infrastructure/<Concern>/ (ADR 0010) ————————————————————————
+    # Entry points (HTTP...): the Application only, never the Domain (ADR T0019).
     - name: Presentation
       collectors:
         - type: classLike
           value: ^App\\Infrastructure\\Presentation\\.*
 
-    - name: Infrastructure
+    - name: Persistence
       collectors:
         - type: classLike
-          value: ^App\\Infrastructure\\(?!Presentation\\).*
+          value: ^App\\Infrastructure\\Persistence\\.*
 
-    # Third-party code. Listing it as layers is what makes the rules below
-    # forbid it in the core: a vendor that is not a layer is not checked.
-    - name: Vendor
+    - name: Identity
       collectors:
         - type: classLike
-          value: ^(Symfony|Doctrine|ApiPlatform|Psr|Webmozart|Nelmio|Twig)\\.*
+          value: ^App\\Infrastructure\\Identity\\.*
+
+    - name: Event
+      collectors:
+        - type: classLike
+          value: ^App\\Infrastructure\\Event\\.*
+
+    - name: Workflow
+      collectors:
+        - type: classLike
+          value: ^App\\Infrastructure\\Workflow\\.*
+
+    # Custom constraints carried by the Input DTOs (ADR 0007): the one adapter
+    # another adapter, the Presentation, may depend on. Empty until a project
+    # writes its first business constraint.
+    - name: Validation
+      collectors:
+        - type: classLike
+          value: ^App\\Infrastructure\\Validation\\.*
+
+    - name: Kernel
+      collectors:
+        - type: classLike
+          value: ^App\\Kernel$
+
+    # —— Third-party libraries —————————————————————————————————————————————————
+    - name: Symfony
+      collectors:
+        - type: classLike
+          value: ^Symfony\\.*
+
+    - name: Doctrine
+      collectors:
+        - type: classLike
+          value: ^Doctrine\\.*
+
+    - name: ApiPlatform
+      collectors:
+        - type: classLike
+          value: ^ApiPlatform\\.*
+
+    - name: Psr
+      collectors:
+        - type: classLike
+          value: ^Psr\\.*
+
+    - name: Assert
+      collectors:
+        - type: classLike
+          value: ^Webmozart\\Assert\\.*
+
+    # Catch-all: a library without a layer above is allowed nowhere until it gets
+    # one. When a library gets its layer, add its namespace to the list below too,
+    # or it keeps being refused as "OtherVendor".
+    - name: OtherVendor
+      collectors:
+        - type: classLike
+          value: ^(?!(App|Symfony|Doctrine|ApiPlatform|Psr|Webmozart\\Assert)\\)[A-Za-z0-9_]+\\.*
 
   ruleset:
     Domain: []
@@ -72,13 +143,45 @@ deptrac:
       - Domain
       - ApplicationPort
       - ReadModel
-    Presentation:
-      - UseCase
-      - ReadModel
-      - Vendor
-    Infrastructure:
+    # An adapter sees the Domain and the Application, application services excepted...
+    Persistence:
       - Domain
       - ApplicationPort
       - ReadModel
       - UseCase
-      - Vendor
+      - Doctrine
+      - Assert
+    Identity:
+      - Domain
+      - ApplicationPort
+      - ReadModel
+      - UseCase
+      - Symfony
+    Event:
+      - Domain
+      - ApplicationPort
+      - ReadModel
+      - UseCase
+      - Symfony
+      - Psr
+    Workflow:
+      - Domain
+      - ApplicationPort
+      - ReadModel
+      - UseCase
+      - Symfony
+      - Psr
+    # ...but the Presentation only sees what use cases take and return.
+    Presentation:
+      - UseCase
+      - ReadModel
+      - Validation
+      - ApiPlatform
+      - Symfony
+      - Assert
+    # A constraint validator checks a business rule through a Domain port (ADR 0007).
+    Validation:
+      - Domain
+      - Symfony
+    Kernel:
+      - Symfony

@@ -50,7 +50,9 @@ jobs:
       - name: Check Mercure reachability
         run: curl -vI --insecure --fail-with-body https://localhost/.well-known/mercure?match=test
       - name: Deptrac (Clean Architecture dependency rule)
-        run: docker compose exec -T php vendor/bin/deptrac analyse --config-file=deptrac.yaml --no-interaction
+        run: docker compose exec -T php vendor/bin/deptrac analyse --config-file=deptrac.yaml --no-interaction --fail-on-uncovered
+      - name: Deptrac (every class belongs to a layer)
+        run: docker compose exec -T php vendor/bin/deptrac debug:unassigned --config-file=deptrac.yaml
       - name: PHPStan
         run: docker compose exec -T php vendor/bin/phpstan analyse --no-progress --memory-limit=512M
       - name: Create test database

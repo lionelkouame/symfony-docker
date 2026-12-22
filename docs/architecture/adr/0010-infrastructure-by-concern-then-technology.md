@@ -1,6 +1,6 @@
 # ADR 0010: Ports and Adapters Organised by Concern, Then by Technology
 
-- **Status**: Accepted, amended by ADR T0018
+- **Status**: Accepted, amended by ADR T0018 and ADR T0021
 - **Date**: 2026-11-27
 - **Origin**: Compliance Store ADR 0008 and ADR 0015
 
@@ -10,6 +10,10 @@
 > split between `Domain/Port/` (`Identity/IdValidatorInterface`, `Repository/`) and
 > `Application/Port/` (`Event/`, `Identity/IdGeneratorInterface`, `Persistence/`, `Workflow/`). The
 > concern-then-technology rule is unchanged.
+>
+> **Amended by [ADR T0021](T0021-one-deptrac-layer-per-adapter.md)**: each `<Concern>` of §1 is a
+> Deptrac layer that cannot depend on another concern. A new `Infrastructure/<Concern>/` folder is
+> declared in `deptrac.yaml` first, otherwise the build fails.
 
 ## Context
 
