@@ -21,6 +21,12 @@ deptrac:
         - type: classLike
           value: ^App\\Application\\Port\\.*
 
+    # What use cases answer with: projections made of primitives (ADR T0019).
+    - name: ReadModel
+      collectors:
+        - type: classLike
+          value: ^App\\Application\\ReadModel\\.*
+
     # Entry points of the Application layer.
     - name: UseCase
       collectors:
@@ -33,10 +39,16 @@ deptrac:
         - type: classLike
           value: ^App\\Application\\Service\\.*
 
+    # Entry points (HTTP...): they see the Application only, never the Domain (ADR T0019).
+    - name: Presentation
+      collectors:
+        - type: classLike
+          value: ^App\\Infrastructure\\Presentation\\.*
+
     - name: Infrastructure
       collectors:
         - type: classLike
-          value: ^App\\Infrastructure\\.*
+          value: ^App\\Infrastructure\\(?!Presentation\\).*
 
     # Third-party code. Listing it as layers is what makes the rules below
     # forbid it in the core: a vendor that is not a layer is not checked.
@@ -49,15 +61,24 @@ deptrac:
     Domain: []
     ApplicationPort:
       - Domain
+    ReadModel:
+      - Domain
     UseCase:
       - Domain
       - ApplicationPort
+      - ReadModel
       - ApplicationService
     ApplicationService:
       - Domain
       - ApplicationPort
+      - ReadModel
+    Presentation:
+      - UseCase
+      - ReadModel
+      - Vendor
     Infrastructure:
       - Domain
       - ApplicationPort
+      - ReadModel
       - UseCase
       - Vendor

@@ -4,13 +4,13 @@ declare(strict_types=1);
 
 namespace App\Application\UseCase\System\CheckSystemStatus;
 
+use App\Application\ReadModel\System\SystemStatus;
 use App\Application\UseCase\UseCaseInterface;
 use App\Application\UseCase\UseCaseRequestInterface;
-use App\Domain\ReadModel\System\SystemStatus;
 
 /**
- * Reference use case of the template: it crosses every layer
- * (Presentation → Application → Domain read model) and backs GET /api/v1/health.
+ * Reference use case of the template: it backs GET /api/v1/health and shows the
+ * whole path of a request (Provider → Request → use case → read model → Output).
  *
  * @implements UseCaseInterface<CheckSystemStatusRequest, CheckSystemStatusResponse>
  */

@@ -1,6 +1,6 @@
 # ADR 0002: Clean Architecture Layers and the Dependency Rule, Enforced by Deptrac
 
-- **Status**: Accepted, amended by ADR T0018
+- **Status**: Accepted, amended by ADR T0018 and ADR T0019
 - **Date**: 2026-11-27
 - **Origin**: Compliance Store (architecture overview, `deptrac.yaml`)
 
@@ -9,6 +9,10 @@
 > **Amended by [ADR T0018](T0018-ports-live-in-the-layer-that-calls-them.md)**: a port is declared in
 > the layer that calls it. Ports called only by use cases live in `Application/Port/<Concern>/`;
 > `Domain/Port/` keeps the repositories and the ports the Domain itself calls.
+>
+> **Amended by [ADR T0019](T0019-read-models-belong-to-the-application-layer.md)**: read models are
+> an Application concern (`Application/ReadModel/`), and the Presentation depends on the Application
+> only, never on the Domain.
 
 ## Context
 

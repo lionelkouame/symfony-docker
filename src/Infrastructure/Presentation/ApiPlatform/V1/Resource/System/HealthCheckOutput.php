@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace App\Infrastructure\Presentation\ApiPlatform\V1\Resource\System;
 
-use App\Domain\ReadModel\System\SystemStatus;
+use App\Application\ReadModel\System\SystemStatus;
 
 /**
  * HTTP representation of the system status: primitives only.

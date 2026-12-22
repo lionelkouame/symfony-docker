@@ -38,9 +38,10 @@ partir de 0018. Les ADR que le template ajoute ensuite portent donc le préfixe 
 `T0019`...) : `make template-sync` n'apporte jamais un second « ADR 0018 » dans un projet, et un
 identifiant `T…` désigne la même décision dans tous les dépôts.
 
-| ADR                                                       | Décision                                 | Amende                       | Vérifiée par |
-| --------------------------------------------------------- | ---------------------------------------- | ---------------------------- | ------------ |
-| [T0018](T0018-ports-live-in-the-layer-that-calls-them.md) | Un port vit dans la couche qui l'appelle | 0002, 0010, 0011, 0013, 0014 | Deptrac      |
+| ADR                                                           | Décision                                                                        | Amende                       | Vérifiée par                 |
+| ------------------------------------------------------------- | ------------------------------------------------------------------------------- | ---------------------------- | ---------------------------- |
+| [T0018](T0018-ports-live-in-the-layer-that-calls-them.md)     | Un port vit dans la couche qui l'appelle                                        | 0002, 0010, 0011, 0013, 0014 | Deptrac                      |
+| [T0019](T0019-read-models-belong-to-the-application-layer.md) | Read models dans l'Application, en primitifs ; Présentation → Application seule | 0002, 0003                   | Deptrac, test d'architecture |
 
 ## Rédiger un nouvel ADR
 
