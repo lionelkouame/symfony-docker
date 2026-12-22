@@ -4,8 +4,8 @@ declare(strict_types=1);
 
 namespace App\Infrastructure\Workflow\Symfony;
 
+use App\Application\Port\Workflow\WorkflowEngineInterface;
 use App\Domain\Exception\Workflow\TransitionNotAllowedException;
-use App\Domain\Port\Workflow\WorkflowEngineInterface;
 use Psr\Container\ContainerInterface;
 use Symfony\Component\DependencyInjection\Attribute\AutowireLocator;
 use Symfony\Component\Workflow\Exception\NotEnabledTransitionException;

@@ -1,8 +1,9 @@
 # ADR NNNN: Title in the Imperative or as a Decision
 
-- **Status**: Proposed | Accepted | Superseded by ADR NNNN
+- **Status**: Proposed | Accepted | Accepted, amended by ADR NNNN | Superseded by ADR NNNN
 - **Date**: YYYY-MM-DD
 - **Origin**: where the decision comes from (project, issue, review)
+- **Amends**: ADR NNNN §n (only when this decision changes part of an existing ADR)
 
 ---
 

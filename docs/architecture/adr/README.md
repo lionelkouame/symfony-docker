@@ -31,12 +31,34 @@ d'enveloppe, moteur réglementaire, réponses binaires...) n'ont pas été repri
 sa source et, en fin de document, ce qui a été **corrigé** par rapport à l'original lorsque la
 documentation n'était plus alignée avec le code.
 
+## Série `T` : les ADR ajoutés au template après la création des projets
+
+Un projet créé depuis le template hérite des ADR 0001 à 0017, puis numérote ses propres décisions à
+partir de 0018. Les ADR que le template ajoute ensuite portent donc le préfixe `T` (`T0018`,
+`T0019`...) : `make template-sync` n'apporte jamais un second « ADR 0018 » dans un projet, et un
+identifiant `T…` désigne la même décision dans tous les dépôts.
+
+| ADR                                                                   | Décision                                                                                | Amende                             | Vérifiée par                      |
+| --------------------------------------------------------------------- | --------------------------------------------------------------------------------------- | ---------------------------------- | --------------------------------- |
+| [T0018](T0018-ports-live-in-the-layer-that-calls-them.md)             | Un port vit dans la couche qui l'appelle                                                | 0002, 0010, 0011, 0012, 0013, 0014 | Deptrac                           |
+| [T0019](T0019-read-models-belong-to-the-application-layer.md)         | Read models dans l'Application, en primitifs ; Présentation → Application seule         | 0001, 0002, 0003                   | Deptrac, test d'architecture      |
+| [T0020](T0020-use-cases-share-no-interface.md)                        | Pas d'interface commune aux use cases : `execute()` typée par sa Request et sa Response | 0003                               | Test d'architecture               |
+| [T0021](T0021-one-deptrac-layer-per-adapter.md)                       | Une couche Deptrac par adaptateur et par bibliothèque ; aucune classe hors couche       | 0002, 0010, 0012, 0016             | Deptrac                           |
+| [T0022](T0022-value-objects-are-built-through-make.md)                | Value Objects : constructeur privé, fabrique `make()`, aucune propriété publique        | 0005                               | Test d'architecture               |
+| [T0023](T0023-doctrine-migrations-live-in-the-persistence-adapter.md) | Migrations Doctrine dans `Infrastructure/Persistence/Doctrine/Migrations/`              | 0001, 0015                         | Test d'architecture               |
+| [T0024](T0024-one-migration-until-v1.md)                              | Une seule migration jusqu'à la v1, modifiée en place                                    | 0015                               | Revue, `doctrine:schema:validate` |
+| [T0025](T0025-doctrine-types-mirror-the-value-object-tree.md)         | Types Doctrine rangés comme les Value Objects qu'ils stockent                           | 0015                               | Test d'architecture               |
+
 ## Rédiger un nouvel ADR
 
-1. Copier [`template.md`](template.md) vers `NNNN-titre-en-kebab-case.md` (numéro suivant).
+1. Copier [`template.md`](template.md) vers `NNNN-titre-en-kebab-case.md` (numéro suivant). **Dans le
+   dépôt du template**, le fichier s'appelle `TNNNN-titre-en-kebab-case.md` et sa ligne va dans le
+   tableau de la série `T`.
 2. Remplir **Context**, **Decision**, **Consequences**, et si utile **Alternatives Considered**.
 3. Statut `Proposed` tant que la pull request n'est pas fusionnée, puis `Accepted`.
 4. Une décision qui en remplace une autre la marque `Superseded by ADR NNNN` : on ne réécrit pas
-   l'histoire, on la complète.
-5. Ajouter la ligne au tableau ci-dessus et mettre à jour le
-   [guide d'architecture](../overview.md) si une convention change.
+   l'histoire, on la complète. Une décision qui n'en change qu'une partie le dit dans son en-tête
+   (`Amends`) ; l'ADR amendé passe à `Accepted, amended by ADR NNNN` et reçoit une note en tête qui
+   résume ce qui change, sans que son texte soit réécrit.
+5. Ajouter la ligne au tableau et mettre à jour le [guide d'architecture](../overview.md) si une
+   convention change.

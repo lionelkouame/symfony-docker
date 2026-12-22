@@ -8,9 +8,10 @@ doctrine:
 
         profiling_collect_backtrace: '%kernel.debug%'
 
-        # One custom type per Value Object stored in a column (ADR 0015), e.g.:
+        # One custom type per Value Object stored in a column (ADR 0015), in the
+        # same sub-folder as its Value Object (ADR T0025), e.g.:
         # types:
-        #     order_id: App\Infrastructure\Persistence\Doctrine\Type\OrderIdType
+        #     order_id: App\Infrastructure\Persistence\Doctrine\Type\Order\OrderIdType
     orm:
         validate_xml_mapping: true
         naming_strategy: doctrine.orm.naming_strategy.underscore
@@ -19,7 +20,7 @@ doctrine:
         auto_mapping: true
         # Domain entities stay pure PHP: they are mapped in XML from the
         # Infrastructure layer (ADR 0015). Custom DBAL types for Value Objects
-        # are declared under dbal.types and live in Persistence/Doctrine/Type/.
+        # are declared under dbal.types and live in Persistence/Doctrine/Type/<Feature>/.
         mappings:
             App:
                 type: xml

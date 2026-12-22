@@ -1,10 +1,16 @@
 # ADR 0012: Application Services for Logic Shared by Use Cases
 
-- **Status**: Accepted
+- **Status**: Accepted, amended by ADR T0018 and ADR T0021
 - **Date**: 2026-11-27
 - **Origin**: Compliance Store ADR 0016
 
 ---
+
+> **Amended by [ADR T0018](T0018-ports-live-in-the-layer-that-calls-them.md)**: in §2, an application
+> service depends on ports wherever they are declared, `Domain/Port/` or `Application/Port/`.
+>
+> **Amended by [ADR T0021](T0021-one-deptrac-layer-per-adapter.md)**: the Deptrac rule of §4 is now
+> written adapter by adapter. None of them may depend on `ApplicationService`.
 
 ## Context
 

@@ -1,6 +1,9 @@
 doctrine_migrations:
     migrations_paths:
-        # namespace is arbitrary but should be different from App\Migrations
-        # as migrations classes should NOT be autoloaded
-        'DoctrineMigrations': '%kernel.project_dir%/migrations'
+        # Migrations are a Doctrine implementation detail: they live with the rest
+        # of the persistence adapter (ADR T0023). The DoctrineMigrations namespace
+        # is kept on purpose: doctrine_migration_versions stores the class name of
+        # every executed migration. These classes are NOT autoloaded (see
+        # "exclude-from-classmap" in composer.json and the exclusion in services.yaml).
+        'DoctrineMigrations': '%kernel.project_dir%/src/Infrastructure/Persistence/Doctrine/Migrations'
     enable_profiler: false

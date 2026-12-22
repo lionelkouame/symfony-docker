@@ -1,10 +1,13 @@
 # ADR 0011: Workflows Declared in Configuration, Driven Through a Domain Port
 
-- **Status**: Accepted
+- **Status**: Accepted, amended by ADR T0018
 - **Date**: 2026-11-27
 - **Origin**: Compliance Store ADR 0014
 
 ---
+
+> **Amended by [ADR T0018](T0018-ports-live-in-the-layer-that-calls-them.md)**: the workflow engine
+> is an Application port, `Application/Port/Workflow/WorkflowEngineInterface`.
 
 ## Context
 

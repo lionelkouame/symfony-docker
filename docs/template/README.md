@@ -23,10 +23,10 @@ Ce template ajoute la couche manquante : une application **déjà installée et 
 | Ajout                                                                                             | Où                                                |
 | ------------------------------------------------------------------------------------------------- | ------------------------------------------------- |
 | Application Symfony installée (API Platform, Doctrine ORM + PostgreSQL, Workflow, Uid, Validator) | `composer.json`, `composer.lock`, `config/`       |
-| Briques de base du Domain : catégories d'exceptions, identifiants, événements, ports              | `src/Domain/`                                     |
-| Contrat des use cases + use case de référence `CheckSystemStatus`                                 | `src/Application/UseCase/`                        |
+| Briques de base du Domain : catégories d'exceptions, identifiants, événements                     | `src/Domain/`                                     |
+| Ports applicatifs, read models et use case de référence `CheckSystemStatus`                       | `src/Application/`                                |
 | Adapters : événements Symfony, UUID v7, transaction Doctrine, workflow Symfony                    | `src/Infrastructure/`                             |
-| Endpoint `GET /api/v1/health` qui traverse toutes les couches                                     | `src/Infrastructure/Presentation/ApiPlatform/V1/` |
+| Endpoint `GET /api/v1/health`, exemple complet du cycle d'une requête                             | `src/Infrastructure/Presentation/ApiPlatform/V1/` |
 | Tests unitaires, d'architecture, d'intégration et API                                             | `tests/`                                          |
 | Vérification de la règle de dépendance                                                            | `deptrac.yaml`                                    |
 | Analyse statique niveau max avec exceptions métier vérifiées                                      | `phpstan.neon`                                    |
@@ -47,7 +47,8 @@ La documentation d'origine de Dunglas reste à sa place, dans `docs/*.md` (voir 
    pour ça**.
 4. Restaurer le bloc d'installation auto-supprimé de `frankenphp/docker-entrypoint.sh` et de
    `compose.yaml` : il ne fait plus rien dès que `composer.json` n'est plus vide, et ces deux fichiers
-   restent identiques à l'upstream.
+   restent identiques à l'upstream (à une ligne près pour le script : le dossier des migrations,
+   [ADR T0023](../architecture/adr/T0023-doctrine-migrations-live-in-the-persistence-adapter.md)).
 5. Supprimer les dossiers par défaut (`src/Controller`, `src/Entity`, `src/Repository`,
    `src/ApiResource`, `src/DataFixtures`) au profit des trois couches.
 6. Reprendre les conventions de Compliance Store, en version agnostique, et corriger au passage la
@@ -60,7 +61,8 @@ La documentation d'origine de Dunglas reste à sa place, dans `docs/*.md` (voir 
 - Tout ce qui est propre au template vit dans des **fichiers que l'upstream n'a pas** : Git ne peut
   pas y produire de conflit.
 - Les fichiers de Dunglas restent intacts, sauf une courte liste de modifications confinées aux
-  points d'extension prévus (blocs de recipes, étapes commentées de la CI, bloc balisé du `README.md`).
+  points d'extension prévus (blocs de recipes, étapes commentées de la CI, bloc balisé du `README.md`)
+  et une ligne de `frankenphp/docker-entrypoint.sh`.
 - Cette liste est tenue à jour dans [updating.md](updating.md), qui décrit aussi les deux flux de
   mise à jour : Dunglas → template, et template → projets.
 

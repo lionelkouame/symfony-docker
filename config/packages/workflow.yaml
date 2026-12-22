@@ -6,8 +6,9 @@
 #     typed with a backed enum of src/Domain/ValueObject/<Feature>/.
 #   * Places are the enum's values; transitions are verbs in snake_case.
 #   * Use cases never use Symfony's workflow services: they depend on the
-#     Domain port App\Domain\Port\Workflow\WorkflowEngineInterface and pass the
-#     workflow name declared below (exposed as a constant next to the use cases).
+#     Application port App\Application\Port\Workflow\WorkflowEngineInterface and
+#     pass the workflow name declared below (exposed as a constant next to the
+#     use cases).
 #   * A refused transition surfaces as TransitionNotAllowedException (422).
 #   * Side effects (notifications, processing...) belong in listeners under
 #     src/Infrastructure/Workflow/Symfony/Listener/<Feature>/, never in the Domain.

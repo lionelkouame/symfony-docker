@@ -1,10 +1,13 @@
 # ADR 0014: Transactions Through a Domain Port
 
-- **Status**: Accepted
+- **Status**: Accepted, amended by ADR T0018
 - **Date**: 2026-11-27
 - **Origin**: Compliance Store (issue "transactions and concurrency", `TransactionInterface`); no ADR existed
 
 ---
+
+> **Amended by [ADR T0018](T0018-ports-live-in-the-layer-that-calls-them.md)**: the transaction is an
+> Application port, `Application/Port/Persistence/TransactionInterface`.
 
 ## Context
 

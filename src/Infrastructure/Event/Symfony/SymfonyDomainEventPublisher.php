@@ -4,8 +4,8 @@ declare(strict_types=1);
 
 namespace App\Infrastructure\Event\Symfony;
 
+use App\Application\Port\Event\DomainEventPublisherInterface;
 use App\Domain\Event\DomainEvent;
-use App\Domain\Port\Event\DomainEventPublisherInterface;
 use Psr\EventDispatcher\EventDispatcherInterface;
 
 /**

@@ -44,13 +44,15 @@ jobs:
       - name: Check HTTP reachability
         run: curl -v --fail-with-body http://localhost
       # Clean Architecture template: the health check is the reference use case,
-      # it crosses every layer (Presentation → Application → Domain).
+      # it runs the whole request path (Provider → use case → read model → Output).
       - name: Check HTTPS reachability (health check)
         run: curl -v --insecure --fail-with-body https://localhost/api/v1/health
       - name: Check Mercure reachability
         run: curl -vI --insecure --fail-with-body https://localhost/.well-known/mercure?match=test
       - name: Deptrac (Clean Architecture dependency rule)
-        run: docker compose exec -T php vendor/bin/deptrac analyse --config-file=deptrac.yaml --no-interaction
+        run: docker compose exec -T php vendor/bin/deptrac analyse --config-file=deptrac.yaml --no-interaction --fail-on-uncovered
+      - name: Deptrac (every class belongs to a layer)
+        run: docker compose exec -T php vendor/bin/deptrac debug:unassigned --config-file=deptrac.yaml
       - name: PHPStan
         run: docker compose exec -T php vendor/bin/phpstan analyse --no-progress --memory-limit=512M
       - name: Create test database

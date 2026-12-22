@@ -1,10 +1,14 @@
 # ADR 0005: Value Objects Instead of Primitives and Native Arrays in the Domain
 
-- **Status**: Accepted
+- **Status**: Accepted, amended by ADR T0022
 - **Date**: 2026-11-27
 - **Origin**: Compliance Store ADR 0004
 
 ---
+
+> **Amended by [ADR T0022](T0022-value-objects-are-built-through-make.md)**: §1 no longer leaves the
+> choice. A Value Object has a private constructor, is built through `make()` (or a named
+> `from...()` factory) and exposes accessors, never a public property.
 
 ## Context
 

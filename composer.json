@@ -58,7 +58,10 @@
     "autoload": {
         "psr-4": {
             "App\\": "src/"
-        }
+        },
+        "exclude-from-classmap": [
+            "src/Infrastructure/Persistence/Doctrine/Migrations/"
+        ]
     },
     "autoload-dev": {
         "psr-4": {
@@ -88,7 +91,10 @@
         "post-update-cmd": [
             "@auto-scripts"
         ],
-        "deptrac": "deptrac analyse --config-file=deptrac.yaml --no-interaction",
+        "deptrac": [
+            "deptrac analyse --config-file=deptrac.yaml --no-interaction --fail-on-uncovered",
+            "deptrac debug:unassigned --config-file=deptrac.yaml"
+        ],
         "phpstan": "phpstan analyse --memory-limit=512M"
     },
     "conflict": {

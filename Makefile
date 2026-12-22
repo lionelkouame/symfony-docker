@@ -29,7 +29,7 @@ TEMPLATE_URL ?= https://github.com/lionelkouame/symfony-docker
 
 # Misc
 .DEFAULT_GOAL = help
-.PHONY        : help build refresh up start down logs sh bash health test test-db phpunit deptrac phpstan quality composer vendor sf cc migration-diff migrate db db-query setup-hooks upstream-merge template-sync
+.PHONY        : help build refresh up start down logs sh bash health test test-db phpunit deptrac phpstan quality composer vendor sf cc migration-diff migrate db-reset db db-query setup-hooks upstream-merge template-sync
 
 ## —— 🎵 🐳 The Symfony Docker Makefile 🐳 🎵 ——————————————————————————————————
 help: ## Outputs this help screen
@@ -59,7 +59,7 @@ sh: ## Connect to the FrankenPHP container
 bash: ## Connect to the FrankenPHP container via bash so up and down arrows go to previous commands
 	@$(PHP_CONT) bash
 
-health: ## Call GET /api/v1/health: the reference use case crossing every layer
+health: ## Call GET /api/v1/health: the reference use case, end to end
 	@curl --silent --show-error --fail --insecure https://localhost:$${HTTPS_PORT:-443}/api/v1/health && echo
 
 ## —— Quality 🧪 ————————————————————————————————————————————————————————————————
@@ -80,8 +80,12 @@ test-db: ## Recreate the test database from the migrations and validate the mapp
 	@$(SYMFONY) -e test doctrine:schema:validate --quiet
 	@$(SYMFONY) -e test cache:clear --quiet
 
+# Two checks (ADR T0021): the rules between layers, then that no class of src/
+# escapes them — an adapter added without its layer would otherwise go unchecked.
 deptrac: ## Check the Clean Architecture dependency rule (deptrac.yaml)
-	@$(PHP_CONT) vendor/bin/deptrac analyse --config-file=deptrac.yaml --no-interaction
+	@$(PHP_CONT) vendor/bin/deptrac analyse --config-file=deptrac.yaml --no-interaction --fail-on-uncovered
+	@$(PHP_CONT) vendor/bin/deptrac debug:unassigned --config-file=deptrac.yaml \
+		|| { echo "✗ These classes belong to no layer: declare one for them in deptrac.yaml (ADR T0021)."; exit 1; }
 
 phpstan: ## Static analysis, level max, checked business exceptions (phpstan.neon)
 	@$(PHP_CONT) vendor/bin/phpstan analyse --memory-limit=512M
@@ -111,6 +115,15 @@ migration-diff: ## Generate a migration from the differences between the XML map
 
 migrate: ## Apply the pending migrations
 	@$(SYMFONY) doctrine:migrations:migrate --no-interaction
+
+# Until v1 the whole schema lives in one migration that is edited in place
+# (ADR T0024): the development database is rebuilt after each edit. Refuses to
+# run anywhere but in a development container, since it drops the database.
+db-reset: ## [dev only] Drop the development database and rebuild it from the migrations
+	@$(PHP_CONT) sh -c '[ "$$APP_ENV" = "dev" ] || { echo "✗ db-reset only runs with APP_ENV=dev (here: $$APP_ENV)."; exit 1; }'
+	@$(SYMFONY) doctrine:database:drop --force --if-exists
+	@$(SYMFONY) doctrine:database:create
+	@$(SYMFONY) doctrine:migrations:migrate --no-interaction --allow-no-migration
 
 db: ## Open an interactive psql shell
 	@$(PSQL_IT)

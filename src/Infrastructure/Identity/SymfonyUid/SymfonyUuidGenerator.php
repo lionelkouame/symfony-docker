@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace App\Infrastructure\Identity\SymfonyUid;
 
-use App\Domain\Port\Identity\IdGeneratorInterface;
+use App\Application\Port\Identity\IdGeneratorInterface;
 use Symfony\Component\Uid\Uuid;
 
 /**
