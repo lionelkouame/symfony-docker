@@ -1,6 +1,6 @@
 # ADR 0003: Use Case Contract — Request, Use Case, Response Wrapping a Read Model
 
-- **Status**: Accepted, amended by ADR T0019
+- **Status**: Accepted, amended by ADR T0019 and ADR T0020
 - **Date**: 2026-11-27
 - **Origin**: Compliance Store (architecture overview, "Use case conventions"; ADR 0013 on `null`)
 
@@ -8,6 +8,9 @@
 
 > **Amended by [ADR T0019](T0019-read-models-belong-to-the-application-layer.md)**: read models live
 > in `Application/ReadModel/<Feature>/` and expose primitives only.
+>
+> **§2 superseded by [ADR T0020](T0020-use-cases-share-no-interface.md)**: use cases no longer
+> implement `UseCaseInterface`; `execute()` is natively typed with its own Request and Response.
 
 ## Context
 
