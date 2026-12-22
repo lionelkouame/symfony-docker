@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace App\Tests\Integration\Persistence;
 
-use App\Domain\Port\Persistence\TransactionInterface;
+use App\Application\Port\Persistence\TransactionInterface;
 use App\Infrastructure\Persistence\Doctrine\DoctrineTransaction;
 use Doctrine\DBAL\Connection;
 use Doctrine\ORM\EntityManagerInterface;

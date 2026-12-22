@@ -1,10 +1,14 @@
 # ADR 0013: Domain Events Published Through a Domain Port
 
-- **Status**: Accepted
+- **Status**: Accepted, amended by ADR T0018
 - **Date**: 2026-11-27
 - **Origin**: Compliance Store (`DomainEvent`, `DomainEventPublisher`, Symfony listeners); no ADR existed
 
 ---
+
+> **Amended by [ADR T0018](T0018-ports-live-in-the-layer-that-calls-them.md)**: the publisher is an
+> Application port, `Application/Port/Event/DomainEventPublisherInterface`. The events themselves
+> stay in `Domain/Event/`.
 
 ## Context
 

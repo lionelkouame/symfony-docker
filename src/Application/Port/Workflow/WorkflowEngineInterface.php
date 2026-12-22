@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace App\Domain\Port\Workflow;
+namespace App\Application\Port\Workflow;
 
 use App\Domain\Exception\Workflow\TransitionNotAllowedException;
 
@@ -10,9 +10,9 @@ use App\Domain\Exception\Workflow\TransitionNotAllowedException;
  * Port moving a subject through a workflow (state machine) declared in
  * configuration (ADR 0011).
  *
- * Use cases never depend on symfony/workflow directly. The subject is a plain
- * Domain entity exposing its current place through a getter/setter pair typed
- * with a backed enum.
+ * An Application port (ADR T0018): use cases call it and never depend on
+ * symfony/workflow directly. The subject is a plain Domain entity exposing its
+ * current place through a getter/setter pair typed with a backed enum.
  */
 interface WorkflowEngineInterface
 {

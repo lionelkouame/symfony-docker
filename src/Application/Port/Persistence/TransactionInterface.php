@@ -2,11 +2,12 @@
 
 declare(strict_types=1);
 
-namespace App\Domain\Port\Persistence;
+namespace App\Application\Port\Persistence;
 
 /**
  * Runs several database writes as one unit: all of them are committed, or none (ADR 0014).
  *
+ * An Application port (ADR T0018): the use case decides what must be atomic.
  * Only for use cases that write more than once: a single write is already
  * atomic. Never put a network call (object storage, external API) inside the
  * operation: the transaction would stay open during the call, and those

@@ -25,14 +25,17 @@ services:
     # add more service definitions when explicit configuration is needed
     # please note that last definitions always *replace* previous ones
 
-    # —— Composition root: every Domain port is bound to its adapter here (ADR 0010) ——
+    # —— Composition root: every port is bound to its adapter here (ADR 0010) ——
     # Swapping a technology = adding a sibling Infrastructure/<Concern>/<Technology>/
     # folder and changing one line below.
-    App\Domain\Port\Event\DomainEventPublisherInterface: '@App\Infrastructure\Event\Symfony\SymfonyDomainEventPublisher'
-    App\Domain\Port\Identity\IdGeneratorInterface: '@App\Infrastructure\Identity\SymfonyUid\SymfonyUuidGenerator'
+    #
+    # Application ports: called by use cases and application services (ADR T0018).
+    App\Application\Port\Event\DomainEventPublisherInterface: '@App\Infrastructure\Event\Symfony\SymfonyDomainEventPublisher'
+    App\Application\Port\Identity\IdGeneratorInterface: '@App\Infrastructure\Identity\SymfonyUid\SymfonyUuidGenerator'
+    App\Application\Port\Persistence\TransactionInterface: '@App\Infrastructure\Persistence\Doctrine\DoctrineTransaction'
+    App\Application\Port\Workflow\WorkflowEngineInterface: '@App\Infrastructure\Workflow\Symfony\SymfonyWorkflowEngine'
+    # Domain ports: called by the Domain itself, or part of the model (repositories).
     App\Domain\Port\Identity\IdValidatorInterface: '@App\Infrastructure\Identity\SymfonyUid\SymfonyUuidValidator'
-    App\Domain\Port\Persistence\TransactionInterface: '@App\Infrastructure\Persistence\Doctrine\DoctrineTransaction'
-    App\Domain\Port\Workflow\WorkflowEngineInterface: '@App\Infrastructure\Workflow\Symfony\SymfonyWorkflowEngine'
 
     # —— Use cases needing scalar configuration ——
     App\Application\UseCase\System\CheckSystemStatus\CheckSystemStatusUseCase:

@@ -1,10 +1,14 @@
 # ADR 0002: Clean Architecture Layers and the Dependency Rule, Enforced by Deptrac
 
-- **Status**: Accepted
+- **Status**: Accepted, amended by ADR T0018
 - **Date**: 2026-11-27
 - **Origin**: Compliance Store (architecture overview, `deptrac.yaml`)
 
 ---
+
+> **Amended by [ADR T0018](T0018-ports-live-in-the-layer-that-calls-them.md)**: a port is declared in
+> the layer that calls it. Ports called only by use cases live in `Application/Port/<Concern>/`;
+> `Domain/Port/` keeps the repositories and the ports the Domain itself calls.
 
 ## Context
 

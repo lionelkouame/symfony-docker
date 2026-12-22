@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace App\Infrastructure\Persistence\Doctrine;
 
-use App\Domain\Port\Persistence\TransactionInterface;
+use App\Application\Port\Persistence\TransactionInterface;
 use Doctrine\ORM\EntityManagerInterface;
 
 /**

@@ -1,10 +1,15 @@
 # ADR 0010: Ports and Adapters Organised by Concern, Then by Technology
 
-- **Status**: Accepted
+- **Status**: Accepted, amended by ADR T0018
 - **Date**: 2026-11-27
 - **Origin**: Compliance Store ADR 0008 and ADR 0015
 
 ---
+
+> **Amended by [ADR T0018](T0018-ports-live-in-the-layer-that-calls-them.md)**: the tree of §2 is
+> split between `Domain/Port/` (`Identity/IdValidatorInterface`, `Repository/`) and
+> `Application/Port/` (`Event/`, `Identity/IdGeneratorInterface`, `Persistence/`, `Workflow/`). The
+> concern-then-technology rule is unchanged.
 
 ## Context
 

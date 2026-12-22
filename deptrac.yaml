@@ -15,6 +15,12 @@ deptrac:
         - type: classLike
           value: ^App\\Domain\\.*
 
+    # Ports called by use cases and application services (ADR T0018).
+    - name: ApplicationPort
+      collectors:
+        - type: classLike
+          value: ^App\\Application\\Port\\.*
+
     # Entry points of the Application layer.
     - name: UseCase
       collectors:
@@ -41,12 +47,17 @@ deptrac:
 
   ruleset:
     Domain: []
+    ApplicationPort:
+      - Domain
     UseCase:
       - Domain
+      - ApplicationPort
       - ApplicationService
     ApplicationService:
       - Domain
+      - ApplicationPort
     Infrastructure:
       - Domain
+      - ApplicationPort
       - UseCase
       - Vendor
